@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُلوك برو — نظام رصد السلوك والمواظبة</title>
+<meta name="description" content="منصة احترافية لرصد السلوك والمواظبة وفق دليل قواعد السلوك والمواظبة — الإصدار الخامس 1447هـ">
+<meta name="theme-color" content="#063d2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f7b5f'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23f5d48a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ Icons ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.4z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L4.6 14M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1M14 16l-3 3 3 3M8.3 13.6 7 8.8 2.2 10M9.3 5.5l1.1-1.9a1.8 1.8 0 0 1 3.1 0l3.9 6.9M13.4 10.2l4.4.9 1.4-4.6"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13l4 5M12 13l-4 5"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 8-6 8 6M6 10v10h12V10M10 20v-5h4v5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Loader ============ -->
+<div id="loader">
+  <div class="ld-wrap">
+    <div class="ld-logo">
+      <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="ld-ring" cx="50" cy="50" r="45" stroke="#14b88a" stroke-width="4"/>
+        <path class="ld-check" d="M30 52l13 13 28-30" stroke="#f5d48a" stroke-width="7"/>
+      </svg>
+    </div>
+    <div class="ld-title">سُلوك برو</div>
+    <div class="ld-sub">نظام رصد السلوك والمواظبة</div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+
+<div class="bg-fx">
+  <div class="grid-fx"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" id="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#063d2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div><h1>سُلوك برو</h1><p>رصد السلوك والمواظبة</p></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">الرئيسية</div>
+      <button class="nav-btn active" data-view="dashboard"><svg><use href="#i-home"/></svg>لوحة التحكم</button>
+      <div class="nav-label">الرصد</div>
+      <button class="nav-btn" data-view="violation"><svg><use href="#i-alert"/></svg>تسجيل مخالفة</button>
+      <button class="nav-btn" data-view="attendance"><svg><use href="#i-cal"/></svg>المواظبة</button>
+      <button class="nav-btn" data-view="positive"><svg><use href="#i-star"/></svg>السلوك المتميز والتعويض</button>
+      <div class="nav-label">المتابعة</div>
+      <button class="nav-btn" data-view="records"><svg><use href="#i-list"/></svg>السجلات والتقارير<span class="count" id="nav-rec-count">0</span></button>
+      <button class="nav-btn" data-view="students"><svg><use href="#i-users"/></svg>الطلاب<span class="count" id="nav-stu-count">0</span></button>
+      <button class="nav-btn" data-view="docs"><svg><use href="#i-doc"/></svg>النماذج والمستندات</button>
+      <div class="nav-label">النظام</div>
+      <button class="nav-btn" data-view="settings"><svg><use href="#i-gear"/></svg>الإعدادات والبيانات</button>
+    </nav>
+    <div class="side-foot">
+      <div class="hij" id="side-hijri">—</div>
+      <div class="greg" id="side-greg">—</div>
+      <div class="greg" id="side-clock" style="font-variant-numeric:tabular-nums">—</div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="القائمة"><svg><use href="#i-menu"/></svg></button>
+      <div class="page-title"><h2 id="page-title">لوحة التحكم</h2><p id="page-sub">نظرة شاملة على السلوك والمواظبة</p></div>
+      <div class="top-actions">
+        <div class="gsearch picker">
+          <svg><use href="#i-search"/></svg>
+          <input id="gsearch" placeholder="ابحث عن طالب..." autocomplete="off">
+          <div class="dropdown results" id="gsearch-dd"></div>
+        </div>
+        <div class="school-chip" id="school-chip">اسم المدرسة</div>
+        <button class="icon-btn" id="theme-btn" aria-label="الوضع الليلي"><svg><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view active" id="view-dashboard">
+      <div class="hero reveal" style="--i:0">
+        <div class="hero-inner">
+          <div>
+            <h3 id="hero-greet">مرحباً بك في <span class="shine">سُلوك برو</span></h3>
+            <p>منصة متكاملة لرصد المخالفات السلوكية والمواظبة والسلوك المتميز وفق دليل قواعد السلوك والمواظبة — الإصدار الخامس 1447هـ، مع إصدار النماذج الرسمية وإشعار أولياء الأمور فورياً.</p>
+            <div class="cta">
+              <button class="btn btn-gold" data-go="violation"><svg><use href="#i-alert"/></svg>تسجيل مخالفة</button>
+              <button class="btn btn-glass" data-go="attendance"><svg><use href="#i-cal"/></svg>رصد غياب / تأخر</button>
+              <button class="btn btn-glass" data-go="positive"><svg><use href="#i-star"/></svg>سلوك متميز</button>
+            </div>
+          </div>
+          <div class="hero-orb"><div class="ring"></div><div class="ring r2"></div><div class="core"><div><b id="hero-today">0</b><small>رصد اليوم</small></div></div></div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi reveal tilt" style="--i:1;--c:#3b82f6"><div class="glow"></div><div class="k-ic"><svg><use href="#i-users"/></svg></div><div class="n" data-count="k-students">0</div><div class="t">إجمالي الطلاب</div><svg class="spark" id="sp-1"></svg></div>
+        <div class="kpi reveal tilt" style="--i:2;--c:#ef4444"><div class="glow"></div><div class="k-ic"><svg><use href="#i-alert"/></svg></div><div class="n" data-count="k-viol">0</div><div class="t">المخالفات السلوكية</div><svg class="spark" id="sp-2"></svg></div>
+        <div class="kpi reveal tilt" style="--i:3;--c:#f59e0b"><div class="glow"></div><div class="k-ic"><svg><use href="#i-clock"/></svg></div><div class="n" data-count="k-att">0</div><div class="t">أيام الغياب والتأخر</div><svg class="spark" id="sp-3"></svg></div>
+        <div class="kpi reveal tilt" style="--i:4;--c:#14b88a"><div class="glow"></div><div class="k-ic"><svg><use href="#i-star"/></svg></div><div class="n" data-count="k-pos">0</div><div class="t">درجات السلوك المتميز</div><svg class="spark" id="sp-4"></svg></div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card reveal span2" style="--i:5">
+          <div class="card-h"><div class="ic"><svg><use href="#i-list"/></svg></div><div><h3>نشاط آخر 14 يوماً</h3><p>عدد المخالفات وسجلات المواظبة يومياً</p></div></div>
+          <div id="chart-trend"></div>
+        </div>
+        <div class="card reveal" style="--i:6">
+          <div class="card-h"><div class="ic"><svg><use href="#i-alert"/></svg></div><div><h3>توزيع درجات المخالفات</h3><p>حسب الدرجة</p></div></div>
+          <div id="chart-donut"></div>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div class="card reveal" style="--i:7">
+          <div class="card-h"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>الأكثر حسماً</h3><p>الطلاب الأعلى في درجات الحسم</p></div></div>
+          <div class="hbar" id="chart-top"></div>
+        </div>
+        <div class="card reveal" style="--i:8">
+          <div class="card-h"><div class="ic"><svg><use href="#i-school"/></svg></div><div><h3>المخالفات حسب الصف</h3><p>مقارنة بين الصفوف</p></div></div>
+          <div id="chart-grades"></div>
+        </div>
+        <div class="card reveal" style="--i:9">
+          <div class="card-h"><div class="ic"><svg><use href="#i-clock"/></svg></div><div><h3>آخر النشاطات</h3><p>أحدث ما تم رصده</p></div></div>
+          <div class="feed" id="feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIOLATION ================= -->
+    <section class="view" id="view-violation">
+      <div class="card reveal" style="--i:0">
+        <div class="card-h"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>بيانات الطالب</h3><p>اختر الصف ثم الفصل، أو ابحث بالاسم مباشرة</p></div></div>
+        <div class="stu-picker" data-scope="v"></div>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="card-h"><div class="ic"><svg><use href="#i-alert"/></svg></div><div><h3>المخالفة السلوكية</h3><p>حدد درجة المخالفة ونوعها</p></div></div>
+        <div class="degrees" id="v-degrees"></div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="field span2"><label>نوع المخالفة <span class="req">*</span></label><select id="v-type"></select></div>
+          <div class="field"><label>التاريخ الهجري</label><input id="v-date" readonly></div>
+          <div class="field"><label>المعلم / المبلّغ</label><input id="v-teacher" placeholder="اسم المعلم المباشر للموقف"></div>
+          <div class="field span2"><label>وصف الواقعة / ملاحظات</label><textarea id="v-desc" placeholder="اذكر تفاصيل الواقعة..."></textarea></div>
+        </div>
+        <div class="deduct" style="margin-top:16px">
+          <div><div class="v" id="v-deduct">1</div><div class="l">درجة تُحسم من السلوك</div></div>
+          <div class="proc"><b id="v-proc">الإجراء الأول</b><span id="v-proc-sub">أول تكرار لهذه الدرجة</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-p" id="v-save"><svg><use href="#i-save"/></svg>حفظ وإصدار النماذج</button>
+          <button class="btn btn-wa" id="v-wa"><svg><use href="#i-wa"/></svg>إشعار ولي الأمر</button>
+          <button class="btn btn-ghost" id="v-reset"><svg><use href="#i-reset"/></svg>تفريغ الحقول</button>
+        </div>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <div class="card-h"><div class="ic"><svg><use href="#i-doc"/></svg></div><div><h3>الإجراءات النظامية للدرجة المختارة</h3><p>وفق دليل قواعد السلوك والمواظبة</p></div></div>
+        <ol id="v-procs" style="margin:0;padding-inline-start:22px;font-size:13.5px;color:var(--muted)"></ol>
+      </div>
+    </section>
+
+    <!-- ================= ATTENDANCE ================= -->
+    <section class="view" id="view-attendance">
+      <div class="card reveal" style="--i:0">
+        <div class="card-h"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>بيانات الطالب</h3><p>اختر الصف ثم الفصل ثم الطالب</p></div></div>
+        <div class="stu-picker" data-scope="a"></div>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="card-h"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><h3>بيانات المواظبة</h3><p>غياب أو تأخر، بعذر أو بدون عذر</p></div></div>
+        <div class="grid g4">
+          <div class="field"><label>نوع التسجيل</label><div class="seg" id="a-type"><span class="pill"></span><button data-v="غياب" class="on">غياب</button><button data-v="تأخر">تأخر</button></div></div>
+          <div class="field"><label>الحالة</label><div class="seg" id="a-exc"><span class="pill"></span><button data-v="بدون عذر" class="on">بدون عذر</button><button data-v="بعذر">بعذر</button></div></div>
+          <div class="field"><label>عدد الأيام</label><input id="a-days" type="number" min="1" max="60" value="1"></div>
+          <div class="field"><label>التاريخ الهجري</label><input id="a-date" readonly></div>
+          <div class="field full"><label>السبب / ملاحظات</label><textarea id="a-notes" placeholder="سبب الغياب أو التأخر..."></textarea></div>
+        </div>
+        <div class="deduct" style="margin-top:16px;border-color:var(--blue);background:linear-gradient(135deg,rgba(59,130,246,.13),rgba(59,130,246,.04))">
+          <div><div class="v" id="a-sum-n" style="color:var(--blue)">1</div><div class="l" id="a-sum-l">يوم غياب بدون عذر</div></div>
+          <div class="proc"><b id="a-total" style="color:var(--blue)">الإجمالي: 0</b><span>مجموع سجلات الطالب السابقة</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-p" id="a-save"><svg><use href="#i-save"/></svg>حفظ وإصدار النماذج</button>
+          <button class="btn btn-wa" id="a-wa"><svg><use href="#i-wa"/></svg>إرسال رسالة واتساب</button>
+          <button class="btn btn-ghost" id="a-reset"><svg><use href="#i-reset"/></svg>تفريغ الحقول</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POSITIVE ================= -->
+    <section class="view" id="view-positive">
+      <div class="card reveal" style="--i:0">
+        <div class="card-h"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>اختيار الطالب</h3><p>يظهر رصيد الطالب ومخالفاته المفتوحة للتعويض تلقائياً</p></div></div>
+        <div class="stu-picker" data-scope="p"></div>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="card-h"><div class="ic" style="color:#b8873a"><svg><use href="#i-star"/></svg></div><div><h3>السلوك المتميز</h3><p>اختر البند — تُحتسب الدرجات تلقائياً</p></div></div>
+        <div class="pos-items" id="p-items"></div>
+        <div class="grid g3" style="margin-top:16px">
+          <div class="field span2"><label>السلوك (أو اكتب بنداً آخر تقره لجنة التوجيه)</label><input id="p-text" placeholder="وصف السلوك المتميز"></div>
+          <div class="field"><label>الدرجات الممنوحة</label><input id="p-points" type="number" min="1" max="20" value="2"></div>
+          <div class="field"><label>المعلم / الموجه</label><input id="p-teacher"></div>
+          <div class="field"><label>التاريخ الهجري</label><input id="p-date" readonly></div>
+          <div class="field"><label>نوع التسجيل</label><div class="seg" id="p-mode"><span class="pill"></span><button data-v="pos" class="on">سلوك متميز</button><button data-v="comp">تعويض</button></div></div>
+        </div>
+        <div id="p-comp-wrap" style="display:none;margin-top:16px">
+          <div class="field"><label>المخالفات التي يُعوَّض عنها (يمكن اختيار أكثر من مخالفة)</label></div>
+          <div class="checklist" id="p-viols"></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-gold" id="p-save"><svg><use href="#i-save"/></svg>حفظ التسجيل</button>
+          <button class="btn btn-wa" id="p-wa"><svg><use href="#i-wa"/></svg>تهنئة ولي الأمر</button>
+          <button class="btn btn-ghost" id="p-reset"><svg><use href="#i-reset"/></svg>تفريغ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECORDS ================= -->
+    <section class="view" id="view-records">
+      <div class="subtabs reveal" style="--i:0">
+        <button class="subtab on" data-sub="r-viol">المخالفات السلوكية</button>
+        <button class="subtab" data-sub="r-att">المواظبة</button>
+        <button class="subtab" data-sub="r-pos">السلوك المتميز والتعويض</button>
+        <button class="subtab" data-sub="r-class">تقرير الفصول</button>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="filters">
+          <div class="field"><input id="f-q" placeholder="بحث بالاسم..."></div>
+          <div class="field"><select id="f-grade"><option value="">كل الصفوف</option></select></div>
+          <div class="field"><select id="f-sec"><option value="">كل الفصول</option></select></div>
+          <div class="field"><select id="f-extra"></select></div>
+          <div class="field"><select id="f-range"><option value="">كل التواريخ</option><option value="0">اليوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوماً</option></select></div>
+        </div>
+        <div class="subpane on" id="r-viol"><div class="table-wrap"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>الدرجة</th><th>المخالفة</th><th>الحسم</th><th>الإجراء</th><th>التاريخ</th><th>التعويض</th><th></th></tr></thead><tbody id="t-viol"></tbody></table></div></div>
+        <div class="subpane" id="r-att"><div class="table-wrap"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>النوع</th><th>الحالة</th><th>الأيام</th><th>التاريخ</th><th>ملاحظات</th><th></th></tr></thead><tbody id="t-att"></tbody></table></div></div>
+        <div class="subpane" id="r-pos"><div class="table-wrap"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>النوع</th><th>السلوك</th><th>الدرجات</th><th>التاريخ</th><th></th></tr></thead><tbody id="t-pos"></tbody></table></div></div>
+        <div class="subpane" id="r-class"><div class="table-wrap"><table><thead><tr><th>الصف / الفصل</th><th>الطلاب</th><th>المخالفات</th><th>الحسم</th><th>السلوك المتميز</th><th>التعويض</th><th>أيام الغياب</th><th>أيام التأخر</th><th>متوسط الرصيد</th></tr></thead><tbody id="t-class"></tbody></table></div></div>
+        <div class="actions no-print">
+          <button class="btn btn-p" id="r-print"><svg><use href="#i-print"/></svg>طباعة / PDF</button>
+          <button class="btn btn-ghost" id="r-xlsx"><svg><use href="#i-excel"/></svg>تصدير Excel</button>
+          <button class="btn btn-danger" id="r-clear"><svg><use href="#i-trash"/></svg>حذف سجلات هذا القسم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDENTS ================= -->
+    <section class="view" id="view-students">
+      <div id="profile"></div>
+      <div class="card reveal" style="--i:0">
+        <div class="card-h"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>دليل الطلاب</h3><p>انقر على أي طالب لعرض ملفه الكامل ورصيده السلوكي</p></div></div>
+        <div class="filters" style="grid-template-columns:2fr 1fr 1fr 1fr">
+          <input id="s-q" placeholder="بحث بالاسم أو رقم الطالب...">
+          <select id="s-grade"><option value="">كل الصفوف</option></select>
+          <select id="s-sec"><option value="">كل الفصول</option></select>
+          <select id="s-sort"><option value="name">ترتيب بالاسم</option><option value="score">الأقل رصيداً</option><option value="pos">الأعلى تميزاً</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>الطالب</th><th>رقم الطالب</th><th>الصف / الفصل</th><th>الجوال</th><th>المخالفات</th><th>الغياب</th><th>المتميز</th><th>الرصيد</th></tr></thead><tbody id="t-stu"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= DOCS ================= -->
+    <section class="view" id="view-docs">
+      <div class="card no-print reveal" style="--i:0">
+        <div class="card-h"><div class="ic"><svg><use href="#i-doc"/></svg></div><div><h3>النماذج الرسمية</h3><p id="doc-for">اختر سجلاً من السجلات أو احفظ مخالفة جديدة لإصدار نماذجها</p></div>
+          <div class="tools"><button class="btn btn-p btn-sm" id="doc-print"><svg><use href="#i-print"/></svg>طباعة / PDF</button><button class="btn btn-ghost btn-sm" id="doc-img"><svg><use href="#i-img"/></svg>حفظ صورة</button></div></div>
+        <div class="doc-bar" id="doc-bar"></div>
+      </div>
+      <div id="doc-paper"></div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="grid g2">
+        <div class="card reveal" style="--i:0">
+          <div class="card-h"><div class="ic"><svg><use href="#i-excel"/></svg></div><div><h3>قاعدة بيانات الطلاب</h3><p>ملف Excel بالأعمدة: اسم الطالب، رقم الطالب، رقم الصف، الفصل، الجوال</p></div></div>
+          <div class="drop" id="drop-xl"><div class="ic"><svg><use href="#i-up"/></svg></div><b>اسحب ملف Excel هنا وأفلته</b><small>أو انقر لاختيار الملف (xlsx / xls / csv)</small><input type="file" id="file-xl" accept=".xlsx,.xls,.csv" hidden></div>
+          <div class="chips" id="db-chips"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="btn-template"><svg><use href="#i-down"/></svg>تنزيل نموذج فارغ</button>
+            <button class="btn btn-gold btn-sm" id="btn-demo"><svg><use href="#i-sparkle"/></svg>تحميل بيانات تجريبية</button>
+            <button class="btn btn-danger btn-sm" id="btn-clear-db"><svg><use href="#i-trash"/></svg>حذف القاعدة</button>
+          </div>
+        </div>
+        <div class="card reveal" style="--i:1">
+          <div class="card-h"><div class="ic"><svg><use href="#i-img"/></svg></div><div><h3>شعار المدرسة</h3><p>يظهر في الشريط الجانبي وفي ترويسة جميع النماذج</p></div></div>
+          <div class="drop" id="drop-logo"><div class="ic"><svg><use href="#i-img"/></svg></div><b>اسحب الشعار هنا</b><small>PNG / JPG / SVG</small><input type="file" id="file-logo" accept="image/*" hidden></div>
+          <div class="actions"><button class="btn btn-danger btn-sm" id="btn-clear-logo"><svg><use href="#i-trash"/></svg>حذف الشعار</button></div>
+        </div>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <div class="card-h"><div class="ic"><svg><use href="#i-school"/></svg></div><div><h3>بيانات المدرسة</h3><p>تُستخدم في ترويسة النماذج والتقارير والرسائل</p></div></div>
+        <div class="grid g3" id="settings-form">
+          <div class="field"><label>المنطقة / المحافظة</label><input data-s="region"></div>
+          <div class="field"><label>إدارة التعليم</label><input data-s="edu"></div>
+          <div class="field"><label>اسم المدرسة</label><input data-s="school"></div>
+          <div class="field"><label>العام الدراسي (هجري)</label><input data-s="year" placeholder="1447هـ"></div>
+          <div class="field"><label>اسم مدير المدرسة</label><input data-s="principal"></div>
+          <div class="field"><label>وكيل شؤون الطلاب</label><input data-s="vice"></div>
+          <div class="field"><label>الموجه الطلابي</label><input data-s="counselor"></div>
+          <div class="field"><label>تعديل التاريخ الهجري (أيام)</label><input data-s="hijriAdj" type="number" min="-3" max="3" value="0"><span class="hint" id="hijri-preview"></span></div>
+          <div class="field"><label>الدرجة الأساسية للسلوك</label><input data-s="base" type="number" min="10" max="200" value="100"></div>
+        </div>
+        <div class="actions"><button class="btn btn-p" id="btn-save-settings"><svg><use href="#i-save"/></svg>حفظ البيانات</button></div>
+      </div>
+      <div class="card reveal" style="--i:3">
+        <div class="card-h"><div class="ic"><svg><use href="#i-down"/></svg></div><div><h3>النسخ الاحتياطي</h3><p>كل البيانات محفوظة في هذا المتصفح. خذ نسخة احتياطية دورياً لنقلها لجهاز آخر.</p></div></div>
+        <div class="actions" style="margin-top:0">
+          <button class="btn btn-p" id="btn-backup"><svg><use href="#i-down"/></svg>تنزيل نسخة احتياطية</button>
+          <button class="btn btn-ghost" id="btn-restore"><svg><use href="#i-up"/></svg>استعادة نسخة</button>
+          <input type="file" id="file-restore" accept=".json" hidden>
+          <button class="btn btn-danger" id="btn-wipe"><svg><use href="#i-trash"/></svg>مسح جميع البيانات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
