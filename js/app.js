@@ -770,13 +770,57 @@ async function importExcel(file) {
     for (const r of best.rows.slice(best.hi + 1)) {
       const name = norm(r[cN]);
       if (!name || /اسم\s*الطالب/.test(name)) continue;
-      const st = { id: cI >= 0 ? norm(r[cI]) : '', name, grade: cG >= 0 ? gradeFrom(r[cG]) : 0, section: cS >= 0 ? norm(r[cS]) : '', phone: cP >= 0 ? norm(r[cP]) : '' };
+      const st = { id: cI >= 0 ? norm(r[cI]) : '', name, grade: cG >= 0 ? gradeFrom(r[cG]) : 0, section: cS >= 0 ? norm(r[cS]).replace(/^0+(?=\d)/, '') : '', phone: cP >= 0 ? localPhone(r[cP]) : '' };
       if (seen.has(skey(st))) continue; seen.add(skey(st)); list.push(st);
     }
     if (!list.length) return toast('لم يتم استخراج أي طالب من الملف', true);
+    list.sort((a, b) => (a.grade || 9) - (b.grade || 9) || (+a.section || 0) - (+b.section || 0) || a.section.localeCompare(b.section, 'ar') || a.name.localeCompare(b.name, 'ar'));
+    const info = schoolInfo(wb);
+    const fill = info.school && !S.settings.school;
+    if (fill) { S.settings.school = info.school; persist('settings'); applyBranding(); loadSettingsForm(); }
     S.students = list; persist('students');
-    toast(`تم تحميل ${list.length} طالب بنجاح`); confetti();
+    importSummary(list, info, fill);
+    confetti();
   } catch (e) { toast('تعذّر قراءة الملف: ' + e.message, true); }
+}
+/* رقم الجوال بصيغة محلية 05xxxxxxxx (يُحوَّل تلقائياً إلى 966 عند الإرسال بالواتساب) */
+function localPhone(raw) {
+  let p = String(raw ?? '').replace(/\D/g, '');
+  if (p.startsWith('00')) p = p.slice(2);
+  if (p.startsWith('966') && p.length === 12) return '0' + p.slice(3);
+  if (p.startsWith('5') && p.length === 9) return '0' + p;
+  return p;
+}
+/* بيانات المدرسة من ملفات نور (ورقة School Info: اسم المدرسة / مرحلة المدرسة) */
+function schoolInfo(wb) {
+  const out = { school: '', stage: '' };
+  for (const n of wb.SheetNames) {
+    for (const r of XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '', raw: false }).slice(0, 15)) {
+      const cells = r.map(norm);
+      cells.forEach((c, i) => {
+        const v = cells.slice(i + 1).find(Boolean) || '';
+        if (/^اسم\s*المدرسة$/.test(c) && !out.school) out.school = v;
+        if (/^مرحلة\s*المدرسة$/.test(c) && !out.stage) out.stage = ({ 1: 'الابتدائية', 2: 'المتوسطة', 3: 'الثانوية' })[parseInt(v)] || v;
+      });
+    }
+  }
+  return out;
+}
+function importSummary(list, info, filledSchool) {
+  const by = {};
+  list.forEach(s => { const g = by[s.grade || 0] ||= {}; g[s.section || '—'] = (g[s.section || '—'] || 0) + 1; });
+  const rows = Object.keys(by).sort((a, b) => (+a || 9) - (+b || 9)).map(g => {
+    const secs = Object.entries(by[g]).sort((a, b) => (+a[0] || 0) - (+b[0] || 0));
+    const total = secs.reduce((t, [, n]) => t + n, 0);
+    return `<tr><td><b>${esc(GRADES[g] || 'غير محدد')}</b></td><td>${secs.length}</td><td>${total}</td><td style="font-size:.8rem;color:var(--muted)">${secs.map(([s, n]) => `<span class="chip" style="margin:2px">فصل ${esc(s)} — ${n}</span>`).join('')}</td></tr>`;
+  }).join('');
+  const withPhone = list.filter(s => s.phone).length;
+  modal(`<h3>تم استيراد ${list.length} طالب بنجاح</h3>
+    ${info.school ? `<p>المدرسة: <b>${esc(info.school)}</b>${info.stage ? ` — المرحلة ${esc(info.stage)}` : ''}${filledSchool ? ' <span class="chip">حُفظ في الإعدادات</span>' : ''}</p>` : ''}
+    <div class="table-wrap" style="margin:10px 0"><table style="min-width:0"><thead><tr><th>الصف</th><th>الفصول</th><th>الطلاب</th><th>توزيع الفصول</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p style="font-size:.85rem;color:var(--muted)">أرقام الجوال: ${withPhone} من ${list.length}</p>
+    <div class="actions" style="margin:0"><button class="btn btn-p" id="m-ok">تم</button></div>`);
+  $('#m-ok').onclick = closeModal;
 }
 dropZone($('#drop-xl'), $('#file-xl'), importExcel);
 dropZone($('#drop-logo'), $('#file-logo'), f => {
